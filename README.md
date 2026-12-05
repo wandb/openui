@@ -74,13 +74,12 @@ For example to use a custom config in docker you can run:
 docker run -n openui -p 7878:7878 -v $(pwd)/litellm-config.yaml:/app/litellm-config.yaml ghcr.io/wandb/openui
 ```
 
-To use litellm from source you can run:
+To run OpenUI with LiteLLM from source on macOS or Linux, run the following from the repository root. The command uses the backend's lockfile to install the LiteLLM extra.
 
 ```bash
-pip install .[litellm]
 export ANTHROPIC_API_KEY=xxx
 export OPENAI_COMPATIBLE_ENDPOINT=http://localhost:8080/v1
-python -m openui --litellm
+uv run --project backend --frozen --extra litellm python -m openui --litellm
 ```
 
 ## Groq
